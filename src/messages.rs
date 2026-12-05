@@ -13,5 +13,5 @@ pub fn err_msg(msg:&str){
 }
 
 pub fn warn_msg(msg:&str){
-    println!("{} {} {}","==>".red(),"警告: ".yellow(),msg);
+    println!("{} {} {}","==>".yellow(),"警告: ".yellow(),msg);
 }
