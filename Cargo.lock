@@ -299,17 +299,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
-name = "file-retriever"
-version = "0.1.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f7fbae94b23f22dcada74db084e4d92479de0ee9dadc566172a0c2d1bca995d"
-dependencies = [
- "indicatif",
- "reqwest",
- "tokio",
-]
-
-[[package]]
 name = "find-msvc-tools"
 version = "0.1.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -821,7 +810,7 @@ dependencies = [
  "clap",
  "colored",
  "embed-resource",
- "file-retriever",
+ "indicatif",
  "percent-encoding",
  "reqwest",
  "tokio",

@@ -10,7 +10,7 @@ description = "一个使用Rust语言开发的可以下载文件的CLI工具，�
 
 [dependencies]
 clap = { version = "4.5.42", features = ["derive"] }
-file-retriever = "0.1.7"
+indicatif = "0.18"
 reqwest = "0.12.23"
 tokio = { version = "1.47.1", features = ["full"] }
 url = "2.5.8"

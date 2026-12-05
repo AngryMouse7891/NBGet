@@ -16,7 +16,7 @@
 
 ## 简介
 
-NBGet是一个使用了Rust语言+tokio+reqwest+file-retriever的文件下载CLI工具。
+NBGet是一个使用了Rust语言+tokio+reqwest+indicatif的文件下载CLI工具。
 
 关于名字的起源的话，“牛逼”的拼音首字母是`NB`，故得名NBGet。
 
@@ -93,7 +93,7 @@ Options:
 | 包名 | 版本 | 描述 | 类型 |
 | :---------: | :-------: | :----------: | :----------: |
 | [`clap`](https://crates.io/crates/clap) | `4.5.42` | 命令行参数解析 | 一般依赖 |
-| [`file-retriever`](https://crates.io/crates/file-retriever) | `0.1.7` | 支持进度显示的文件下载库 | 一般依赖 |
+| [`indicatif`](https://crates.io/crates/indicatif) | `0.18` | 进度条显示库 | 一般依赖 |
 | [`reqwest`](https://crates.io/crates/reqwest) | `0.12.13` | HTTP客户端 | 一般依赖 |
 | [`tokio`](https://crates.io/crates/tokio) | `1.47.1` | 异步运行时 | 一般依赖 |
 | [`url`](https://crates.io/crates/url) | `2.5.8` | 用于处理URL的标准库 | 一般依赖 |

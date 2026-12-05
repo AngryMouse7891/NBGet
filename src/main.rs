@@ -43,7 +43,7 @@ struct Args {
     /// 输出文件名
     #[arg(short, long)]
     out: Option<String>,
-    /// 设置超时
+    /// 设置连接与读取超时（秒）
     #[arg(short='T', long, default_value_t = 15)]
     timeout: u64,
     /// 设置是否显示时间
@@ -137,6 +137,13 @@ License   {}\n"
         }
         Err(e) => {
             messages::err_msg(format!("下载失败！原因：{}",e).as_str());
+            let mut cause = e.source();
+            let mut i = 1;
+            while let Some(c) = cause {
+                messages::info_msg2(format!("原因 {}: {}", i, c).as_str());
+                cause = c.source();
+                i += 1;
+            }
             exit(1);
         }
     }
