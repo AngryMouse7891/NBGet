@@ -94,7 +94,6 @@ async fn main() {
 Version    {}
 Commit     {}{}
 Branch     {}
-CommitTime {}
 Message    {}
 Authors    {}
 Repo       {}
@@ -106,7 +105,6 @@ License    {}\n"
         dirty_mark,
         branch.green(),
         commit_time.green(),
-        commit_msg,
         env!("CARGO_PKG_AUTHORS").green(),
         env!("CARGO_PKG_REPOSITORY").green(),
         env!("CARGO_PKG_LICENSE").green());
