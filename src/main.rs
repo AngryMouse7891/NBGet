@@ -80,15 +80,33 @@ fn parse_header(s: &str) -> Result<(String, String), String> {
 async fn main() {
     let args = Args::parse();
     if !args.nologo {
+        // Git 提交信息由 vergen-gix 在构建时注入（见 build.rs）；
+        // 不在 git 仓库中构建时变量不会发出，回退为 "unknown"
+        let commit = option_env!("VERGEN_GIT_SHA").unwrap_or("unknown");
+        let branch = option_env!("VERGEN_GIT_BRANCH").unwrap_or("unknown");
+        let commit_time = option_env!("VERGEN_GIT_COMMIT_TIMESTAMP").unwrap_or("unknown");
+        // vergen 会把提交信息中的换行转义为 \n，这里只展示主题行
+        let commit_msg = option_env!("VERGEN_GIT_COMMIT_MESSAGE")
+            .map_or("unknown", |m| m.split_once("\\n").map_or(m, |(head, _)| head));
+        let dirty_mark = if option_env!("VERGEN_GIT_DIRTY") == Some("true") { " (dirty)" } else { "" };
         println!("
         {}{}\n
-Version   {}
-Authors   {}
-Repo      {}
-License   {}\n"
+Version    {}
+Commit     {}{}
+Branch     {}
+CommitTime {}
+Message    {}
+Authors    {}
+Repo       {}
+License    {}\n"
         ,ASCII_LOGO.blue(),
         env!("CARGO_PKG_DESCRIPTION").blue(),
         env!("CARGO_PKG_VERSION").green(),
+        commit.green(),
+        dirty_mark,
+        branch.green(),
+        commit_time.green(),
+        commit_msg,
         env!("CARGO_PKG_AUTHORS").green(),
         env!("CARGO_PKG_REPOSITORY").green(),
         env!("CARGO_PKG_LICENSE").green());

@@ -20,6 +20,7 @@ chrono = "0.4.45"
 
 [build-dependencies]
 embed-resource = "3.0.12"
+vergen-gix = "10.1.0"
 
 [package.metadata.deb]
 maintainer = "AngryMouse7891 <pystart@qq.com>"

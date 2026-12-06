@@ -101,6 +101,7 @@ Options:
 | [`percent-encoding`](https://crates.io/crates/percent-encoding) | `2.3.2` | 百分比编解码 | 一般依赖 |
 | [`chrono`](https://crates.io/crates/chrono) | `0.4.45` | 日期时间库 | 一般依赖 |
 | [`embed-resource`](https://crates.io/crates/embed-resource) | `3.0.12` | 处理Windows资源的编译和包含 | 构建依赖 |
+| [`vergen-gix`](https://crates.io/crates/vergen-gix) | `10.1.0` | 构建信息导出 | 构建依赖 |
 
 ## 开源协议
 
