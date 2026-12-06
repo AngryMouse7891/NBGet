@@ -12,10 +12,10 @@ description: 根据语义版本调整Cargo.toml的版本并创建git tag。分�
 ### 1. 分析当前状态
 
 ```bash
-#获取最新版本标签
+# 获取最新版本标签
 git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0"
 
-#获取与前一个标签的差异
+# 获取与前一个标签的差异
 git diff <上回标签结果>..HEAD --stat
 git diff <上回标签结果>..HEAD
 ```
