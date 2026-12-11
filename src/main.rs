@@ -9,6 +9,9 @@ use std::time::Instant;
 use std::path::Path;
 use chrono::Local;
 
+#[cfg(test)]
+mod tests;
+
 static ASCII_LOGO:&str = r#"
 .------..------..------..------..------.
 |N.--. ||B.--. ||G.--. ||E.--. ||T.--. |
