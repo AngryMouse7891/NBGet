@@ -2,3 +2,10 @@
 /.idea
 /.vscode
 .DS_Store
+
+# AtomCode
+
+/.atomcode/local/
+/.atomcode/artifacts/
+/.atomcode/.setup.lock
+/.atomcode/capability-notices.json
