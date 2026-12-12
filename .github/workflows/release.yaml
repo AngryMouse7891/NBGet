@@ -61,6 +61,20 @@ jobs:
           name=$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[0].name')
           echo "name=$name" >> "$GITHUB_OUTPUT"
 
+      - name: Extract version
+        id: version
+        shell: bash
+        run: |
+          # 从 git tag 提取版本号（去掉 v 前缀）
+          if [ -n "${{ github.ref_name }}" ] && [[ "${{ github.ref_name }}" == v* ]]; then
+            version="${{ github.ref_name }}"
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+          else
+            # workflow_dispatch 或其他情况，从 Cargo.toml 获取
+            version=$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[0].version')
+            echo "version=v$version" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build
         run: cargo build --release
 
@@ -69,7 +83,8 @@ jobs:
         shell: bash
         run: |
           name="${{ steps.project.outputs.name }}"
-          archive_name="${name}_${{ matrix.os }}_${{ matrix.arch }}.tar.gz"
+          version="${{ steps.version.outputs.version }}"
+          archive_name="${name}_${version}_${{ matrix.os }}_${{ matrix.arch }}.tar.gz"
           tar -czvf "$archive_name" -C target/release "$name"
           echo "archive_name=$archive_name" >> "$GITHUB_ENV"
 
@@ -78,7 +93,8 @@ jobs:
         shell: pwsh
         run: |
           $name = "${{ steps.project.outputs.name }}"
-          $archiveName = "${name}_${{ matrix.os }}_${{ matrix.arch }}.zip"
+          $version = "${{ steps.version.outputs.version }}"
+          $archiveName = "${name}_${version}_${{ matrix.os }}_${{ matrix.arch }}.zip"
           Compress-Archive -Path "target/release/${name}.exe" -DestinationPath $archiveName
           echo "archive_name=$archiveName" >> $env:GITHUB_ENV
 
