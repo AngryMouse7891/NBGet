@@ -56,11 +56,9 @@ Options:
 
 ```
 
-### 使用录屏
+### 演示视频
 
-<video width="500" height="300" controls>
-  <source src="data/sample.mp4" type="video/mp4">
-</video>
+https://github.com/user-attachments/assets/21eb5ac5-6b43-4454-a847-c215630080b7
 
 ## 速度对比
 
