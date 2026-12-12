@@ -6,7 +6,7 @@ use url::Url;
 use percent_encoding::percent_decode_str;
 use std::process::exit;
 use std::time::Instant;
-use std::path::Path;
+use std::path::PathBuf;
 use chrono::Local;
 
 #[cfg(test)]
@@ -43,7 +43,7 @@ fn get_filename_from_url(url_str: &str) -> Option<String> {
 struct Args {
     /// 指定要下载的URL
     url: String,
-    /// 输出文件名
+    /// 输出文件名，如果目标是一个目录则保存到目录中
     #[arg(short, long)]
     out: Option<String>,
     /// 设置连接与读取超时（秒）
@@ -114,23 +114,57 @@ License    {}\n"
     }
     let now = Local::now();
     messages::info_msg(format!("开始下载：{} （{}）",args.url,now).as_str());
-    let out_path = args.out
+    // 如果 -o 指定的路径是目录，则将文件名保存到该目录下；
+    // 否则直接使用 -o 的值或从 URL 中提取的文件名
+    let out_path: PathBuf = args.out
         .as_deref()
         .filter(|s| !s.is_empty())
-        .map(str::to_string)
-        .unwrap_or_else(|| get_filename_from_url(args.url.as_str()).unwrap());
-    
-    let mut outfile=String::from(out_path.as_str());
+        .map(PathBuf::from)
+        .or_else(|| {
+            // -o 未提供时，尝试从 URL 中提取文件名
+            get_filename_from_url(args.url.as_str()).map(PathBuf::from)
+        })
+        .unwrap_or_else(|| {
+            // 兜底：URL 也没有可提取的文件名时，用 URL 最后一段或 "download"
+            PathBuf::from("download")
+        });
 
-    if Path::new(outfile.as_str()).exists() {
-        if !args.no_clobber {
-            outfile+="_";
-            messages::warn_msg(format!("文件已存在，将会命名为{}……",outfile).as_str());
-        } else {
+    // 判断 out_path 是否为目录，若是则拼接文件名
+    let out_path = if out_path.is_dir() {
+        let filename = get_filename_from_url(args.url.as_str())
+            .unwrap_or_else(|| "download".to_string());
+        out_path.join(filename)
+    } else {
+        out_path.clone()
+    };
+
+    // 如果目标路径已存在，处理冲突
+    if out_path.exists() {
+        if args.no_clobber {
             messages::warn_msg("文件已存在，将不会下载……");
             exit(0);
         }
-    }
+        let suffix = "_";
+        let out_path_with_suffix = out_path.with_file_name(format!(
+            "{}{}",
+            out_path.file_stem().unwrap_or_default().to_string_lossy(),
+            suffix
+        ));
+        // 保留原始扩展名
+        let out_path_with_suffix = if let Some(ext) = out_path.extension() {
+            out_path.with_file_name(format!("{}.{}", 
+                out_path_with_suffix.file_stem().unwrap_or_default().to_string_lossy(),
+                ext.to_string_lossy()))
+        } else {
+            out_path_with_suffix
+        };
+        messages::warn_msg(format!("文件已存在，将会命名为{}……", out_path_with_suffix.display()).as_str());
+        out_path_with_suffix
+    } else {
+        out_path.clone()
+    };
+
+    let outfile = out_path.to_string_lossy().to_string();
     
     messages::info_msg2(format!("正在保存至{}……",outfile).as_str());
 
