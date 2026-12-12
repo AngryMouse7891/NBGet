@@ -6,12 +6,15 @@
 
 <p align="center">
 	<img src="https://gitee.com/AngryMouse7891/NBGet/badge/star.svg?theme=dark" alt="star" /> 
-	<img src="https://gitee.com/AngryMouse7891/NBGet/badge/fork.svg?theme=dark" alt="star" />
+	<img src="https://gitee.com/AngryMouse7891/NBGet/badge/fork.svg?theme=dark" alt="fork" />
+	<img src="https://img.shields.io/github/stars/AngryMouse7891/mcparser" alt="GitHub Stars" /> 
+	<img src="https://img.shields.io/github/forks/AngryMouse7891/mcparser" alt="GitHub Forks" />
    <img src="https://img.shields.io/badge/gitee-repo-blue?logo=gitee" alt="Gitee Repo">
-   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgitee.com%2Fapi%2Fv5%2Frepos%2FAngryMouse7891%2FNBGet%2Flicense&query=%24.license&label=license&color=green
+	<img src="https://img.shields.io/badge/github-repo-blue?logo=github" alt="GitHub Repo">
+   <img src="https://img.shields.io/github/license/AngryMouse7891/mcparser?style=for-the-badge
    " alt="License">
-   <img src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.giteeusercontent.com%2FAngryMouse7891%2FNBGet%2Fraw%2Fmain%2FCargo.toml&query=%24.package.version&label=latest&color=orange
-" alt="Version"/>
+   <img src="https://img.shields.io/github/v/tag/AngryMouse7891/mcparser?label=latest&color=orange&style=for-the-badge
+   " alt="Version">
 </p>
 
 ## 简介
