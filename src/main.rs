@@ -97,7 +97,7 @@ async fn main() {
 Version    {}
 Commit     {}{}
 Branch     {}
-Message    {}
+CommitTime {}
 Authors    {}
 Repo       {}
 License    {}\n"
