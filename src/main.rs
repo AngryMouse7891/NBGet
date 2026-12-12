@@ -89,7 +89,7 @@ async fn main() {
         let branch = option_env!("VERGEN_GIT_BRANCH").unwrap_or("unknown");
         let commit_time = option_env!("VERGEN_GIT_COMMIT_TIMESTAMP").unwrap_or("unknown");
         // vergen 会把提交信息中的换行转义为 \n，这里只展示主题行
-        let commit_msg = option_env!("VERGEN_GIT_COMMIT_MESSAGE")
+        let _commit_msg = option_env!("VERGEN_GIT_COMMIT_MESSAGE")
             .map_or("unknown", |m| m.split_once("\\n").map_or(m, |(head, _)| head));
         let dirty_mark = if option_env!("VERGEN_GIT_DIRTY") == Some("true") { " (dirty)" } else { "" };
         println!("
