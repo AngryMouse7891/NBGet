@@ -11,8 +11,8 @@
 	<img src="https://img.shields.io/github/forks/AngryMouse7891/NBGet" alt="GitHub Forks" />
    <img src="https://img.shields.io/badge/gitee-repo-blue?logo=gitee" alt="Gitee Repo">
 	<img src="https://img.shields.io/badge/github-repo-blue?logo=github" alt="GitHub Repo">
-   <img src="https://img.shields.io/github/license/AngryMouse7891/NBGet?style=for-the-badge" alt="License">
-   <img src="https://img.shields.io/github/v/tag/AngryMouse7891/NBGet?label=latest&color=orange&style=for-the-badge" alt="Version">
+   <img src="https://img.shields.io/github/license/AngryMouse7891/NBGet" alt="License">
+   <img src="https://img.shields.io/github/v/tag/AngryMouse7891/NBGet?label=latest&color=orange" alt="Version">
 </p>
 
 ## 简介
