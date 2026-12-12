@@ -54,7 +54,7 @@ git diff <上回标签结果>..HEAD
 
 1. 更新`Cargo.toml`的`version`字段
 2. 用`cargo check`检查
-3. 提交更改：`chore: bump version to X.Y.Z `
+3. 提交更改：`chore: bump version to vX.Y.Z`（要包括`Cargo.toml`和`Cargo.lock`）
 4. 创建git tag: `vX.Y.Z`
 
 ### 5. 完成报告
