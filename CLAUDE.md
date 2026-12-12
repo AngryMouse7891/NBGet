@@ -13,7 +13,7 @@ cargo build
 cargo build --release
 
 # Run (example)
-cargo run -- --name "World"
+cargo run -- --name "https://speed.cloudflare.com/__down?during=download&bytes=10485760"
 ```
 
 ### Testing
