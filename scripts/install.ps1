@@ -25,6 +25,7 @@ $ProgressPreference = "SilentlyContinue"
 
 function Info($msg)  { Write-Host "[info] $msg" -ForegroundColor Blue }
 function Ok($msg)    { Write-Host "[ok] $msg" -ForegroundColor Green }
+function Warning($msg)    { Write-Host "[warning] $msg" -ForegroundColor Yellow}
 function Fail($msg)  { Write-Host "[error] $msg" -ForegroundColor Red; exit 1 }
 
 if ($Uninstall) {
