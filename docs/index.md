@@ -11,7 +11,7 @@ NBGet是一个使用了Rust语言+tokio+reqwest+indicatif的文件下载CLI工�
 关于名字的起源的话，“牛逼”的拼音首字母是`NB`，故得名NBGet。
 
 !!! note
-  这是我的第一个Rust项目，本人可能对Rust语言不太了解，不喜勿喷
+    这是我的第一个Rust项目，本人可能对Rust语言不太了解，不喜勿喷
 
 ## 特性
 
