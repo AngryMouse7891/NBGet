@@ -77,7 +77,7 @@ try {
     Info "校验 SHA256..."
     $checksumPath = Join-Path $tmpDir "checksums.txt"
     try {
-        Invoke-WebRequest -Uri "https://github.com/$Repo/releases/download/$Version/checksums.txt" -OutFile $checksumPath -UseBasicParsing
+        Invoke-WebRequest -Uri "https://ghfast.top/github.com/$Repo/releases/download/$Version/checksums.txt" -OutFile $checksumPath -UseBasicParsing
         $expected = (Select-String -Path $checksumPath -Pattern $archiveName | ForEach-Object { ($_.Line -split '\s+')[0] })
         if ($expected) {
             $actual = (Get-FileHash -Path $archivePath -Algorithm SHA256).Hash.ToLower()

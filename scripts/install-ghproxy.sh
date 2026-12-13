@@ -76,7 +76,7 @@ fi
 
 # ---- 校验 ----
 info "校验 SHA256..."
-curl -fsSL -o "$tmp_dir/checksums.txt" "https://github.com/$REPO/releases/download/$version/checksums.txt"
+curl -fsSL -o "$tmp_dir/checksums.txt" "https://ghfast.top/github.com/$REPO/releases/download/$version/checksums.txt"
 expected=$(grep "$archive_name" "$tmp_dir/checksums.txt" | awk '{print $1}')
 if [[ -n "$expected" ]]; then
     actual=$(sha256sum "$tmp_dir/$archive_name" | awk '{print $1}')
