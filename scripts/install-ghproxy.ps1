@@ -60,7 +60,7 @@ Info "安装版本：$Version"
 
 # ---- 下载 ----
 $archiveName = "$BinName`_$Version`_$os`_$arch.zip"
-$downloadUrl = "https://github.com/$Repo/releases/download/$Version/$archiveName"
+$downloadUrl = "https://ghfast.top/github.com/$Repo/releases/download/$Version/$archiveName"
 Info "下载 $downloadUrl"
 
 $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("nbget-install-" + [Guid]::NewGuid().ToString("N"))

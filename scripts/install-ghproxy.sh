@@ -63,7 +63,7 @@ info "安装版本：$version"
 
 # ---- 下载 ----
 archive_name="${BIN_NAME}_${version}_${os_name}_${arch_name}.tar.gz"
-download_url="https://github.com/$REPO/releases/download/$version/$archive_name"
+download_url="https://ghfast.top/github.com/$REPO/releases/download/$version/$archive_name"
 info "下载 $download_url"
 
 tmp_dir=$(mktemp -d)
