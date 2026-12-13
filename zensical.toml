@@ -79,7 +79,6 @@ scheme = "slate"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
-
 [[project.extra.social]]
 icon = "simple/gitee"
 link = "https://gitee.com/AngryMouse7891"
