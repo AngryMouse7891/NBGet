@@ -29,7 +29,7 @@ NBGet是一个使用了Rust语言+tokio+reqwest+indicatif的文件下载CLI工�
 * ✅ ⭐完全使用Rust编写
 * ✅ ⚡轻量且性能极高
 * ✅ 🕒支持显示下载耗时
-* ✅ 💻完全跨平台，支持Windows和Linux
+* ✅ 💻完全跨平台，支持Windows、macOS和Linux
 
 ## 使用方法
 
