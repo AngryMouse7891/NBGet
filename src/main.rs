@@ -166,7 +166,7 @@ License    {}\n"
 
     let outfile = out_path.to_string_lossy().to_string();
     
-    messages::info_msg2(format!("正在保存至{}……",outfile).as_str());
+    messages::info_msg2(format!("📂 正在保存至{}……",outfile).as_str());
 
     let start = Instant::now();
     let download_result=download::download_file(

@@ -49,7 +49,7 @@ pub async fn download_file(
             None => ProgressBar::no_length(),
         };
         pb.set_style(
-            ProgressStyle::with_template("{spinner:.green} [{elapsed_precise}] {percent:.magenta}% [{bar:40.cyan/blue}] {bytes}/{total_bytes} (ETA {eta:.yellow}, {decimal_bytes_per_sec:.green}) {msg}")
+            ProgressStyle::with_template("{spinner:.green} [{elapsed_precise}] {percent:.magenta}% [{bar:40.cyan/blue}] {bytes}/{total_bytes} (ETA {eta:.yellow}, {decimal_bytes_per_sec:.green}) 📂 {msg}")
                 .expect("progress bar template should compile")
                 .progress_chars("=>-"),
         );
