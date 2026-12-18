@@ -18,7 +18,7 @@ BIN_NAME="${BIN_NAME:-nbget}"
 
 info()  { printf '\033[1;34m[info]\033[0m %s\n' "$*"; }
 ok()    { printf '\033[1;32m[ok]\033[0m %s\n' "$*"; }
-warning()    { printf '\033[1;33m[ok]\033[0m %s\n' "$*"; }
+warning()    { printf '\033[1;33m[warning]\033[0m %s\n' "$*"; }
 error() { printf '\033[1;31m[error]\033[0m %s\n' "$*" >&2; }
 
 if [[ "${1:-}" == "--uninstall" ]]; then
