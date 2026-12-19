@@ -37,4 +37,3 @@ NBGet是一个使用了Rust语言+tokio+reqwest+indicatif的文件下载CLI工�
 ## 开源协议
 
 该项目使用[GNU 宽通用公共许可证 v3.0](https://www.gnu.org/licenses/lgpl-3.0.zh-cn.html)开源。​
-
