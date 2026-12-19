@@ -1,17 +1,18 @@
 use indicatif::{ProgressBar, ProgressStyle};
-use reqwest::header::{ACCEPT, USER_AGENT};
 use reqwest::Client;
+use reqwest::header::{ACCEPT, USER_AGENT};
 use std::time::Duration;
 use tokio::fs::OpenOptions;
 use tokio::io::AsyncWriteExt;
 
 pub async fn download_file(
-    url: &str, 
-    out: &str, 
-    timeout: u64, 
-    headers: Vec<(String, String)>, 
-    useragent:&str,
-    noprogress: bool) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    url: &str,
+    out: &str,
+    timeout: u64,
+    headers: Vec<(String, String)>,
+    useragent: &str,
+    noprogress: bool,
+) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     // 超时拆为两段：connect_timeout 控制建连，read_timeout 是响应体传输的
     // 空闲超时（每收到一个数据块即重置），避免旧实现的"总超时"在长下载
     // 中途触发并被包装成含糊的 "error decoding response body"。
@@ -20,8 +21,7 @@ pub async fn download_file(
         .read_timeout(Duration::from_secs(timeout))
         .build()?;
 
-    let mut request_builder = client.get(url)
-        .header(ACCEPT, "*/*");
+    let mut request_builder = client.get(url).header(ACCEPT, "*/*");
 
     // 添加自定义请求头
     for (key, value) in headers {

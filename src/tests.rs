@@ -77,18 +77,30 @@ fn get_filename_from_url_empty_string() {
 
 #[test]
 fn parse_header_basic() {
-    assert_eq!(parse_header("Content-Type: application/json"), Ok(("Content-Type".to_string(), "application/json".to_string())));
+    assert_eq!(
+        parse_header("Content-Type: application/json"),
+        Ok(("Content-Type".to_string(), "application/json".to_string()))
+    );
 }
 
 #[test]
 fn parse_header_with_extra_spaces() {
-    assert_eq!(parse_header("  Authorization  :  Bearer token123  "), Ok(("Authorization".to_string(), "Bearer token123".to_string())));
+    assert_eq!(
+        parse_header("  Authorization  :  Bearer token123  "),
+        Ok(("Authorization".to_string(), "Bearer token123".to_string()))
+    );
 }
 
 #[test]
 fn parse_header_value_with_colon() {
     // 值中包含冒号（如时间戳）
-    assert_eq!(parse_header("X-Timestamp: 2024-01-01T12:00:00Z"), Ok(("X-Timestamp".to_string(), "2024-01-01T12:00:00Z".to_string())));
+    assert_eq!(
+        parse_header("X-Timestamp: 2024-01-01T12:00:00Z"),
+        Ok((
+            "X-Timestamp".to_string(),
+            "2024-01-01T12:00:00Z".to_string()
+        ))
+    );
 }
 
 #[test]
@@ -103,5 +115,8 @@ fn parse_header_empty_string() {
 
 #[test]
 fn parse_header_empty_value() {
-    assert_eq!(parse_header("X-Custom:"), Ok(("X-Custom".to_string(), String::new())));
+    assert_eq!(
+        parse_header("X-Custom:"),
+        Ok(("X-Custom".to_string(), String::new()))
+    );
 }
