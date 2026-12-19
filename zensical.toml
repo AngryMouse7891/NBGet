@@ -80,8 +80,16 @@ toggle.icon = "lucide/moon"
 toggle.name = "切换到系统偏好"
 
 [[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/AngryMouse7891"
+
+[[project.extra.social]]
 icon = "simple/gitee"
 link = "https://gitee.com/AngryMouse7891"
+
+[[project.extra.social]]
+icon = "simple/gitcode"
+link = "https://atomgit.com/AngryMouse7891"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/qq"
@@ -90,10 +98,6 @@ link = "https://qm.qq.com/q/NOdOHB79wC"
 [[project.extra.social]]
 icon = "fontawesome/solid/paper-plane"
 link = "mailto:pystart@qq.com"
-
-[[project.extra.social]]
-icon = "fontawesome/brands/github"
-link = "https://github.com/AngryMouse7891"
 
 [project.plugins.tags]
 enabled = true
