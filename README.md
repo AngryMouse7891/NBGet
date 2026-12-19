@@ -88,21 +88,6 @@ https://github.com/user-attachments/assets/21eb5ac5-6b43-4454-a847-c215630080b7
 | 最快次数                                                                                                                                                    |           | 0            | 2        | 2            | 0            |
 | 完成次数                                                                                                                                                    |           | 4/4          | 4/4      | 4/4          | 4/4          |
 
-## 使用库
-
-| 包名 | 版本 | 描述 | 类型 |
-| :---------: | :-------: | :----------: | :----------: |
-| [`clap`](https://crates.io/crates/clap) | `4.5.42` | 命令行参数解析 | 一般依赖 |
-| [`indicatif`](https://crates.io/crates/indicatif) | `0.18` | 进度条显示库 | 一般依赖 |
-| [`reqwest`](https://crates.io/crates/reqwest) | `0.12.13` | HTTP客户端 | 一般依赖 |
-| [`tokio`](https://crates.io/crates/tokio) | `1.47.1` | 异步运行时 | 一般依赖 |
-| [`url`](https://crates.io/crates/url) | `2.5.8` | 用于处理URL的标准库 | 一般依赖 |
-| [`colored`](https://crates.io/crates/colored) | `3.1.1` | 彩色输出库 | 一般依赖 |
-| [`percent-encoding`](https://crates.io/crates/percent-encoding) | `2.3.2` | 百分比编解码 | 一般依赖 |
-| [`chrono`](https://crates.io/crates/chrono) | `0.4.45` | 日期时间库 | 一般依赖 |
-| [`embed-resource`](https://crates.io/crates/embed-resource) | `3.0.12` | 处理Windows资源的编译和包含 | 构建依赖 |
-| [`vergen-gix`](https://crates.io/crates/vergen-gix) | `10.1.0` | 构建信息导出 | 构建依赖 |
-
 ## 开源协议
 
 该项目使用[GNU 宽通用公共许可证 v3.0](https://www.gnu.org/licenses/lgpl-3.0.zh-cn.html)开源。​
