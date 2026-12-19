@@ -13,6 +13,7 @@
 	<img src="https://img.shields.io/badge/github-repo-blue?logo=github" alt="GitHub Repo">
    <img src="https://img.shields.io/github/license/AngryMouse7891/NBGet" alt="License">
    <img src="https://img.shields.io/github/v/tag/AngryMouse7891/NBGet?label=latest&color=orange" alt="Version">
+   <img src="https://img.shields.io/crates/v/nbget.svg?color=orange" alt="Version (crates.io)">
 </p>
 
 ## 简介
