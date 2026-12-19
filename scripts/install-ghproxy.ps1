@@ -60,7 +60,7 @@ Info "安装版本：$Version"
 
 # ---- 下载 ----
 $archiveName = "$BinName`_$Version`_$os`_$arch.zip"
-$downloadUrl = "https://ghfast.top/github.com/$Repo/releases/download/$Version/$archiveName"
+$downloadUrl = "https://ghproxy.io/github.com/$Repo/releases/download/$Version/$archiveName"
 Info "下载 $downloadUrl"
 
 $tmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ("nbget-install-" + [Guid]::NewGuid().ToString("N"))
@@ -77,7 +77,7 @@ try {
     Info "校验 SHA256..."
     $checksumPath = Join-Path $tmpDir "checksums.txt"
     try {
-        Invoke-WebRequest -Uri "https://ghfast.top/github.com/$Repo/releases/download/$Version/checksums.txt" -OutFile $checksumPath -UseBasicParsing
+        Invoke-WebRequest -Uri "https://ghproxy.io/github.com/$Repo/releases/download/$Version/checksums.txt" -OutFile $checksumPath -UseBasicParsing
         $expected = (Select-String -Path $checksumPath -Pattern $archiveName | ForEach-Object { ($_.Line -split '\s+')[0] })
         if ($expected) {
             $actual = (Get-FileHash -Path $archivePath -Algorithm SHA256).Hash.ToLower()

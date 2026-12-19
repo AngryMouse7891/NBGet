@@ -63,7 +63,7 @@ info "安装版本：$version"
 
 # ---- 下载 ----
 archive_name="${BIN_NAME}_${version}_${os_name}_${arch_name}.tar.gz"
-download_url="https://ghfast.top/github.com/$REPO/releases/download/$version/$archive_name"
+download_url="https://ghproxy.io/github.com/$REPO/releases/download/$version/$archive_name"
 info "下载 $download_url"
 
 tmp_dir=$(mktemp -d)
@@ -76,7 +76,7 @@ fi
 
 # ---- 校验 ----
 info "校验 SHA256..."
-curl -fsSL -o "$tmp_dir/checksums.txt" "https://ghfast.top/github.com/$REPO/releases/download/$version/checksums.txt"
+curl -fsSL -o "$tmp_dir/checksums.txt" "https://ghproxy.io/github.com/$REPO/releases/download/$version/checksums.txt"
 expected=$(grep "$archive_name" "$tmp_dir/checksums.txt" | awk '{print $1}')
 if [[ -n "$expected" ]]; then
     actual=$(sha256sum "$tmp_dir/$archive_name" | awk '{print $1}')
