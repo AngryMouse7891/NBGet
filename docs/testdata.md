@@ -2,110 +2,29 @@
 icon: fontawesome/solid/flask
 ---
 
-# Markdown in 5min
+# 测试数据
 
-## Headers
+!!! note
+    速度仅供参考，请以实际数据为准 <br>
+    每项跑一次，不取平均 <br>
+    cURL添加了`-OL`参数
 
-```
-# H1 Header
-## H2 Header
-### H3 Header
-#### H4 Header
-##### H5 Header
-###### H6 Header
-```
+## 软件环境
 
-## Text formatting
+| 软件 | 版本 |
+| ------------------------------------------ | ------ |
+| NBGet | 0.1.1 |
+| [Wget](https://www.gnu.org/software/wget/) | 1.25.0 |
+| [cURL](https://curl.se/) | 8.18.0 |
+| [Aria2](https://aria2.github.io/) | 1.37.0 |
 
-```
-**bold text**
-*italic text*
-***bold and italic***
-~~strikethrough~~
-`inline code`
-```
+## 速度（默认单线程）
 
-## Links and images
-
-```
-[Link text](https://example.com)
-[Link with title](https://example.com "Hover title")
-![Alt text](image.jpg)
-![Image with title](image.jpg "Image title")
-```
-
-## Lists
-
-```
-Unordered:
-
-- Item 1
-- Item 2
-    - Nested item
-
-Ordered:
-
-1. First item
-2. Second item
-3. Third item
-```
-
-## Blockquotes
-
-```
-> This is a blockquote
-> Multiple lines
->> Nested quote
-```
-
-## Code blocks
-
-````
-```javascript
-function hello() {
-  console.log("Hello, world!");
-}
-```
-````
-
-## Tables
-
-```
-| Header 1 | Header 2 | Header 3 |
-|----------|----------|----------|
-| Row 1    | Data     | Data     |
-| Row 2    | Data     | Data     |
-```
-
-## Horizontal rule
-
-```
----
-or
-***
-or
-___
-```
-
-## Task lists
-
-```
-- [x] Completed task
-- [ ] Incomplete task
-- [ ] Another task
-```
-
-## Escaping characters
-
-```
-Use backslash to escape: \* \_ \# \`
-```
-
-## Line breaks
-
-```
-End a line with two spaces  
-to create a line break.
-
-Or use a blank line for a new paragraph.
-```
+| 文件 | 大小 | NBGet | cURL | Wget | Aria2 |
+| ----- | ----- | ----- | ---- | ---- | ----- |
+| [Git 2.56.1.2](https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/LatestRelease/Git-2.56.1.2-64-bit.exe) | 71.8 MiB | 🥇6.843s (4th) | 18.548s (4th) | 🥈8.175s | 🥉10.240s |
+| [Qt Creator 20.0.2](https://mirrors.tuna.tsinghua.edu.cn/qt/official_releases/qtcreator/20.0/20.0.2/qt-creator-opensource-windows-x86_64-20.0.2.exe) | 381.43 MiB | 🥇36.015s | 54.732s (4th) | 🥈37.439s | 🥉48.120s |
+| [Flutter Minecraft Launcher 1.10.0](https://ghproxy.io/github.com/lxdklp/FML/releases/download/v1.10.0/FML-Windows-1.10.0-x64.zip) | 14.82 MiB | 14.480s (4th) | 🥈9.830s | 🥉12.289s | 🥇6.541s |
+| [Node.js v26.12.0](https://registry.npmmirror.com/-/binary/node/v26.12.0/node-v26.12.0-x64.msi) | 35.24 MiB | 🥇3.947s | 8.282s(4th) | 🥈5.813s | 🥉7.107s |
+| 最快次数 | | 3 | 0 | 0 | 1 |
+| 完成次数 | | 4/4 | 4/4 | 4/4 | 4/4 |

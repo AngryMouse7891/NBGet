@@ -64,29 +64,7 @@ https://github.com/user-attachments/assets/21eb5ac5-6b43-4454-a847-c215630080b7
 
 ## 速度对比
 
-> [!NOTE]
-> 速度仅供参考，请以实际数据为准 <br>
-> 每项跑一次，不取平均
-
-### 软件环境
-
-| 软件                                         | 版本                  |
-| ------------------------------------------ | ------------------- |
-| NBGet                                      | 0.0.1               |
-| [Wget](https://www.gnu.org/software/wget/) | 1.25.0              |
-| [cURL](https://curl.se/)                   | 8.21.0              |
-| [Aria2](https://aria2.github.io/)          | 1.37.0 (2026/04/30) |
-
-### 速度（默认单线程）
-
-| 文件                                                                                                                                                      | 大小        | NBGet        | cURL     | Wget         | Aria2        |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------ | -------- | ------------ | ------------ |
-| [Git 2.56.0.2](https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/Git%20for%20Windows%20v2.56.0.windows.2/Git-2.56.0.2-64-bit.exe) | 63.67 MiB | 6.991s (4th) | 🥈6.272s | 🥇6.189s     | 🥉6.498s     |
-| [小熊猫Dev-C++ v6.7.5 （无编译器）](https://gitee.com/royqh1979/Dev-CPP/releases/download/v6.7.5/Dev-Cpp.6.7.5.No.Compiler.Setup.exe)                            | 2.65 MiB  | 4.604s (4th) | 🥈2.844s | 🥇2.836s     | 🥉4.203s     |
-| [AtomCode v5.2.3](https://gitcode.com/atomgit_atomcode/atomcode)                                                                                        | 41.78 MiB | 🥉4.232s     | 🥇4.180s | 5.061s (4th) | 🥈4.230s     |
-| [Node.js v26.12.0](https://registry.npmmirror.com/-/binary/node/v26.12.0/node-v26.12.0-x64.msi)                                                         | 35.24 MiB | 🥉3.836s     | 🥇3.721s | 🥈3.733s     | 4.972s (4th) |
-| 最快次数                                                                                                                                                    |           | 0            | 2        | 2            | 0            |
-| 完成次数                                                                                                                                                    |           | 4/4          | 4/4      | 4/4          | 4/4          |
+请看[官方文档](https://angrymouse7891.github.io/NBGet/testdata/)。
 
 ## 开源协议
 
