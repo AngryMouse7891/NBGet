@@ -36,27 +36,7 @@ NBGet是一个使用了Rust语言+tokio+reqwest+indicatif的文件下载CLI工�
 
 ### 命令帮助
 
-```bash
-一个使用Rust语言开发的可以下载文件的CLI工具，就是牛逼！
-
-Usage: nbget.exe [OPTIONS] <URL>
-
-Arguments:
-  <URL>  指定要下载的URL
-
-Options:
-  -o, --out <OUT>                输出文件名
-  -T, --timeout <TIMEOUT>        设置超时 [default: 15]
-      --display-time             设置是否显示时间
-      --no-progress              设置是否禁用进度条
-      --no-clobber               不要下载已存在将被覆盖的文件
-      --nologo                   设置是否禁用显示ASCII艺术字和版本等信息
-  -H, --header <HEADERS>         自定义请求头，格式: "Key: Value"，可多次使用
-  -A, --user-agent <USER_AGENT>  指定下载UA [default: NBGet/0.0.1]
-  -h, --help                     Print help
-  -V, --version                  Print version
-
-```
+请看[官方文档](https://angrymouse7891.github.io/NBGet/get_started/#_5)。
 
 ### 演示视频
 
