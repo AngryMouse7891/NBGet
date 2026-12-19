@@ -1,5 +1,5 @@
 <p align="center"> 
-   <img src="docs/img/cover.png" alt="封面" width="60%" height="auto"/> 
+   <img src="https://atomgit.com/AngryMouse7891/NBGet/blob/main/docs/img/cover.png" alt="封面" width="60%" height="auto"/> 
 </p> 
 
 # <p align="center"> NBGet </p>
