@@ -34,6 +34,22 @@ NBGet是一个使用了Rust语言+tokio+reqwest+indicatif的文件下载CLI工�
 
 ## 使用方法
 
+### 安装
+
+通过一键脚本安装：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AngryMouse7891/NBGet/refs/heads/main/scripts/install.sh | sh
+# Windows
+irm https://raw.githubusercontent.com/AngryMouse7891/NBGet/refs/heads/main/scripts/install.ps1 | iex
+```
+
+或者通过`cargo`安装：
+
+```bash
+cargo install nbget
+```
+
 ### 命令帮助
 
 请看[官方文档](https://angrymouse7891.github.io/NBGet/get_started/#_5)。
