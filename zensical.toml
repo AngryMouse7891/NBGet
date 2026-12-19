@@ -98,6 +98,10 @@ link = "https://github.com/AngryMouse7891"
 [project.plugins.tags]
 enabled = true
 
+[project.plugins.git-revision-date-localized]
+
+[project.plugins.git-authors]
+
 [project.markdown_extensions]
 abbr = {}
 admonition = {}
