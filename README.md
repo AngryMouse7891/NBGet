@@ -1,5 +1,5 @@
 <p align="center"> 
-   <img src="doc/img/cover.png" alt="封面" width="60%" height="auto"/> 
+   <img src="docs/img/cover.png" alt="封面" width="60%" height="auto"/> 
 </p> 
 
 # <p align="center"> NBGet </p>
