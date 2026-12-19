@@ -12,14 +12,12 @@ use chrono::Local;
 #[cfg(test)]
 mod tests;
 
-static ASCII_LOGO:&str = r#"
-  _  _     ___     ___             _     
+static ASCII_LOGO:&str = r#"  _  _     ___     ___             _     
  | \| |   | _ )   / __|    ___    | |_   
  | .` |   | _ \  | (_ |   / -_)   |  _|  
  |_|\_|   |___/   \___|   \___|   _\__|  
 _|"""""|_|"""""|_|"""""|_|"""""|_|"""""| 
-"`-0-0-'"`-0-0-'"`-0-0-'"`-0-0-'"`-0-0-' 
-"#;
+"`-0-0-'"`-0-0-'"`-0-0-'"`-0-0-'"`-0-0-' "#;
 
 fn get_filename_from_url(url_str: &str) -> Option<String> {
     let url = Url::parse(url_str).ok()?;
