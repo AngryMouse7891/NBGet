@@ -22,7 +22,7 @@ nav = [
 [project.theme]
 name = "catppuccin"
 # custom_dir = "overrides"
-# favicon = "images/favicon.png"
+favicon = "favicon.png"
 language = "zh"
 features = [
   "announce.dismiss",
