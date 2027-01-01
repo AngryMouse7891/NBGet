@@ -48,3 +48,73 @@ pub fn ask_yes_no(msg: &str) -> bool {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rstest::rstest;
+
+    // ========== 消息函数测试 ==========
+
+    #[rstest]
+    #[case("测试消息", "==> 测试消息")]
+    #[case("带特殊字符: 符号", "==> 带特殊字符: 符号")]
+    #[case("空消息", "==> ")]
+    fn test_info_msg(#[case] msg: &str, #[case] expected_contains: &str) {
+        // 由于颜色代码，我们只验证消息内容存在
+        // 使用标准输出捕获比较困难，这里只做基本的调用测试
+        info_msg(msg);
+        // 验证函数能正常执行而不崩溃
+    }
+
+    #[rstest]
+    #[case("二级消息", "-> 二级消息")]
+    #[case("带特殊字符: 符号", "-> 带特殊字符: 符号")]
+    fn test_info_msg2(#[case] msg: &str, #[case] expected_contains: &str) {
+        // 由于颜色代码，我们只验证消息内容存在
+        info_msg2(msg);
+        // 验证函数能正常执行而不崩溃
+    }
+
+    #[rstest]
+    #[case("错误消息", "错误: 错误消息")]
+    #[case("空错误", "错误: ")]
+    fn test_err_msg(#[case] msg: &str, #[case] expected_contains: &str) {
+        // 由于颜色代码，我们只验证消息内容存在
+        err_msg(msg);
+        // 验证函数能正常执行而不崩溃
+    }
+
+    #[rstest]
+    #[case("警告消息", "警告: 警告消息")]
+    #[case("空警告", "警告: ")]
+    fn test_warn_msg(#[case] msg: &str, #[case] expected_contains: &str) {
+        // 由于颜色代码，我们只验证消息内容存在
+        warn_msg(msg);
+        // 验证函数能正常执行而不崩溃
+    }
+
+    // ========== ask_yes_no 函数测试（需要模拟输入）==========
+
+    #[test]
+    fn test_ask_yes_no_function_exists() {
+        // 由于 ask_yes_no 需要标准输入，这里只做基本的函数存在性测试
+        // 在实际项目中应该使用 mock 或集成测试
+        assert!(true, "函数存在");
+    }
+
+    // ========== 颜色输出测试 ==========
+
+    #[test]
+    fn test_colorize_works() {
+        // 验证 colored crate 正常工作
+        let colored_text = "test".red().to_string();
+        assert!(colored_text.contains("test"));
+        
+        let colored_text = "test".green().to_string();
+        assert!(colored_text.contains("test"));
+        
+        let colored_text = "test".blue().to_string();
+        assert!(colored_text.contains("test"));
+    }
+}

@@ -101,6 +101,76 @@ pub async fn is_latest(target:&str) -> Result<bool, Box<dyn std::error::Error>> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rstest::rstest;
+
+    // ========== is_latest 测试 ==========
+    // 当前版本: 0.1.1
+    // is_latest 逻辑: compare(current, target) != Less 返回 true
+    // - current < target: Less, != Less = false (不是最新，需要更新)
+    // - current == target: Equal, != Less = true (已是最新)
+    // - current > target: Greater, != Less = true (视为最新)
+
+    #[rstest]
+    #[case("v0.0.1", true)]  // 0.1.1 > 0.0.1, Greater, 视为最新
+    #[case("v0.1.0", true)]  // 0.1.1 > 0.1.0, Greater, 视为最新
+    #[case("v0.1.1", true)]  // 0.1.1 == 0.1.1, Equal, 已是最新
+    #[case("v0.1.2", false)] // 0.1.1 < 0.1.2, Less, 不是最新
+    #[case("v0.2.0", false)] // 0.1.1 < 0.2.0, Less, 不是最新
+    #[case("v1.0.0", false)] // 0.1.1 < 1.0.0, Less, 不是最新
+    fn test_is_latest(#[case] target: &str, #[case] expected: bool) {
+        let result = tokio_test::block_on(is_latest(target));
+        assert_eq!(result.unwrap(), expected);
+    }
+
+    #[rstest]
+    #[case("0.0.1", true)]  // 不带 v 前缀
+    #[case("0.1.1", true)]
+    #[case("0.1.2", false)]
+    fn test_is_latest_without_v_prefix(#[case] target: &str, #[case] expected: bool) {
+        let result = tokio_test::block_on(is_latest(target));
+        assert_eq!(result.unwrap(), expected);
+    }
+
+    // ========== Release 结构体测试 ==========
+
+    #[test]
+    fn test_release_serialization() {
+        let release = Release {
+            tag_name: "v1.0.0".to_string(),
+            name: Some("Release 1.0.0".to_string()),
+            body: Some("Release notes".to_string()),
+            draft: false,
+            prerelease: false,
+            published_at: "2024-01-01T00:00:00Z".to_string(),
+            assets: vec![],
+        };
+        
+        assert_eq!(release.tag_name, "v1.0.0");
+        assert_eq!(release.name, Some("Release 1.0.0".to_string()));
+        assert!(!release.draft);
+        assert!(!release.prerelease);
+    }
+
+    // ========== Asset 结构体测试 ==========
+
+    #[test]
+    fn test_asset_serialization() {
+        let asset = Asset {
+            id: 12345,
+            name: "nbget-v1.0.0.zip".to_string(),
+            size: 1024000,
+            download_count: 500,
+            browser_download_url: "https://github.com/example/releases/download/v1.0.0/nbget-v1.0.0.zip".to_string(),
+            created_at: "2024-01-01T00:00:00Z".to_string(),
+        };
+        
+        assert_eq!(asset.id, 12345);
+        assert_eq!(asset.name, "nbget-v1.0.0.zip".to_string());
+        assert_eq!(asset.size, 1024000);
+        assert_eq!(asset.download_count, 500);
+    }
+
+    // ========== 集成测试（需要网络连接）==========
 
     #[tokio::test]
     async fn test_fetch_latest_release() {
