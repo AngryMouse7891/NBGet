@@ -23,7 +23,7 @@ pub fn warn_msg(msg: &str) {
 /// - 输入 `y` / `Y` → 返回 true
 /// - 输入 `n` / `N` → 返回 false
 /// - 其他输入或直接回车 → 继续询问
-fn ask_yes_no(msg: &str) -> bool {
+pub fn ask_yes_no(msg: &str) -> bool {
     loop {
         print!("{} {} [Y/n] ", "==>".magenta(), msg);
         io::stdout().flush().unwrap();
