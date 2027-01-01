@@ -9,6 +9,7 @@ use std::path::PathBuf;
 use std::process::exit;
 use std::time::Instant;
 use url::Url;
+use webbrowser;
 
 #[cfg(test)]
 mod tests;
@@ -138,6 +139,15 @@ License    {}\n",
                 messages::info_msg(format!("已是最新版本（{}）！",env!("CARGO_PKG_VERSION").green()).as_str());
             } else {
                 messages::info_msg(format!("发现新版本！（{} -> {}）",env!("CARGO_PKG_VERSION").red(),latest.green()).as_str());
+                let openweb=messages::ask_yes_no("打开最新版下载页面吗？");
+                if openweb {
+                    messages::info_msg2("打开最新版下载页面……");
+                    if webbrowser::open(format!("https://github.com/AngryMouse7891/NBGet/releases/tag/{}",latest).as_str()).is_ok() {
+                        messages::info_msg("已打开最新版下载页面");
+                    } else {
+                        messages::err_msg("打开最新版下载页面失败！");
+                    }
+                }
             }
             return;
         }
