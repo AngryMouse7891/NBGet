@@ -20,7 +20,7 @@ nav = [
 # extra_javascript = ["javascripts/extra.js"]
 
 [project.theme]
-# variant = "classic"
+name = "catppuccin"
 # custom_dir = "overrides"
 # favicon = "images/favicon.png"
 language = "zh"
@@ -63,19 +63,20 @@ features = [
 # code = "Jetbrains Mono"
 
 [[project.theme.palette]]
+scheme = "catppuccin-mocha"
 media = "(prefers-color-scheme)"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "切换到浅色模式"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
-scheme = "default"
+scheme = "catppuccin-latte"
 toggle.icon = "lucide/sun"
 toggle.name = "切换到深色模式"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
-scheme = "slate"
+scheme = "catppuccin-mocha"
 toggle.icon = "lucide/moon"
 toggle.name = "切换到系统偏好"
 

@@ -1,1 +1,2 @@
 zensical==0.1.8
+catppuccin-zensical==0.3.3
