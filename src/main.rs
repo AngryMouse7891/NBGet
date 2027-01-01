@@ -1,6 +1,7 @@
-use clap::Parser;
+use clap::{Parser, Subcommand};
 mod download;
 mod messages;
+mod updater;
 use chrono::Local;
 use colored::Colorize;
 use percent_encoding::percent_decode_str;
@@ -39,6 +40,8 @@ fn get_filename_from_url(url_str: &str) -> Option<String> {
 #[derive(Parser, Debug)]
 #[command(name="nbget", author, version, about, long_about = None)]
 struct Args {
+    #[command(subcommand)]
+    command: Commands,
     /// 指定要下载的URL
     url: String,
     /// 输出文件名，如果目标是一个目录则保存到目录中
@@ -65,6 +68,12 @@ struct Args {
     /// 指定下载UA
     #[arg(short='A', long, default_value_t = format!("NBGet/{}",env!("CARGO_PKG_VERSION")))]
     user_agent: String,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// 检查更新
+    Update,
 }
 
 fn parse_header(s: &str) -> Result<(String, String), String> {
@@ -116,6 +125,13 @@ License    {}\n",
             env!("CARGO_PKG_REPOSITORY").green(),
             env!("CARGO_PKG_LICENSE").green()
         );
+    }
+    match &args.command {
+        Commands::Update => {
+            messages::info_msg("开始检查更新……");
+            let latest=updater::fetch_latest_release("AngryMouse7891", "NBGet").await.unwrap();
+            
+        }
     }
     let now = Local::now();
     messages::info_msg(format!("开始下载：{} （{}）", args.url, now).as_str());
