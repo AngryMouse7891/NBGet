@@ -43,7 +43,7 @@ struct Args {
     #[command(subcommand)]
     command: Commands,
     /// 指定要下载的URL
-    url: String,
+    url: Option<String>,
     /// 输出文件名，如果目标是一个目录则保存到目录中
     #[arg(short, long)]
     out: Option<String>,
@@ -70,7 +70,7 @@ struct Args {
     user_agent: String,
 }
 
-#[derive(Subcommand)]
+#[derive(Subcommand, Debug)]
 enum Commands {
     /// 检查更新
     Update,
@@ -126,15 +126,28 @@ License    {}\n",
             env!("CARGO_PKG_LICENSE").green()
         );
     }
-    match &args.command {
+    match args.command {
         Commands::Update => {
             messages::info_msg("开始检查更新……");
-            let latest=updater::fetch_latest_release("AngryMouse7891", "NBGet").await.unwrap();
-            
+            messages::info_msg2("通过GitHub API获取最新版本……");
+            let latest_release = updater::fetch_latest_release("AngryMouse7891", "NBGet").await.unwrap();
+            let latest = latest_release.tag_name.as_str();
+            messages::info_msg2("与当前版本比较……");
+            let islatest:bool=updater::is_latest(latest).await.unwrap();
+            if islatest {
+                messages::info_msg(format!("已是最新版本（{}）！",env!("CARGO_PKG_VERSION").green()).as_str());
+            } else {
+                messages::info_msg(format!("发现新版本！（{} -> {}）",env!("CARGO_PKG_VERSION").red(),latest.green()).as_str());
+            }
+            return;
         }
+        // 未来扩展其他子命令时在此添加分支
+        #[allow(unreachable_patterns)]
+        _ => {}
     }
+    let url_str = args.url.as_ref().unwrap().as_str();
     let now = Local::now();
-    messages::info_msg(format!("开始下载：{} （{}）", args.url, now).as_str());
+    messages::info_msg(format!("开始下载：{} （{}）", url_str, now).as_str());
     // 如果 -o 指定的路径是目录，则将文件名保存到该目录下；
     // 否则直接使用 -o 的值或从 URL 中提取的文件名
     let out_path: PathBuf = args
@@ -144,7 +157,7 @@ License    {}\n",
         .map(PathBuf::from)
         .or_else(|| {
             // -o 未提供时，尝试从 URL 中提取文件名
-            get_filename_from_url(args.url.as_str()).map(PathBuf::from)
+            get_filename_from_url(url_str).map(PathBuf::from)
         })
         .unwrap_or_else(|| {
             // 兜底：URL 也没有可提取的文件名时，用 URL 最后一段或 "download"
@@ -154,7 +167,7 @@ License    {}\n",
     // 判断 out_path 是否为目录，若是则拼接文件名
     let out_path = if out_path.is_dir() {
         let filename =
-            get_filename_from_url(args.url.as_str()).unwrap_or_else(|| "download".to_string());
+            get_filename_from_url(url_str).unwrap_or_else(|| "download".to_string());
         out_path.join(filename)
     } else {
         out_path.clone()
@@ -199,7 +212,7 @@ License    {}\n",
 
     let start = Instant::now();
     let download_result = download::download_file(
-        args.url.as_str(),
+        url_str,
         outfile.as_str(),
         args.timeout,
         args.headers,
