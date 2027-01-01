@@ -14,7 +14,8 @@ use webbrowser;
 #[cfg(test)]
 mod tests;
 
-static ASCII_LOGO: &str = r#"  _  _     ___     ___             _     
+static ASCII_LOGO: &str = r#"
+  _  _     ___     ___             _     
  | \| |   | _ )   / __|    ___    | |_   
  | .` |   | _ \  | (_ |   / -_)   |  _|  
  |_|\_|   |___/   \___|   \___|   _\__|  
