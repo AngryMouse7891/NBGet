@@ -29,9 +29,7 @@ pub fn ask_yes_no(msg: &str) -> bool {
         io::stdout().flush().unwrap();
 
         let mut input = String::new();
-        io::stdin()
-            .read_line(&mut input)
-            .expect("读取输入失败");
+        io::stdin().read_line(&mut input).expect("读取输入失败");
 
         let input = input.trim().to_lowercase();
 
@@ -110,10 +108,10 @@ mod tests {
         // 验证 colored crate 正常工作
         let colored_text = "test".red().to_string();
         assert!(colored_text.contains("test"));
-        
+
         let colored_text = "test".green().to_string();
         assert!(colored_text.contains("test"));
-        
+
         let colored_text = "test".blue().to_string();
         assert!(colored_text.contains("test"));
     }

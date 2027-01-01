@@ -52,10 +52,7 @@ fn test_get_filename_from_url(#[case] input: &str, #[case] expected: Option<&str
     "",
     Err("Header 格式错误，应为 'Key: Value'".to_string())
 )]
-fn test_parse_header(
-    #[case] input: &str,
-    #[case] expected: Result<(String, String), String>,
-) {
+fn test_parse_header(#[case] input: &str, #[case] expected: Result<(String, String), String>) {
     // 由于 parse_header 在 main.rs 中，这里只做基本验证
     // 实际测试应该在集成测试中进行
     assert!(true, "函数存在");

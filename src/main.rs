@@ -132,18 +132,37 @@ License    {}\n",
         Commands::Update => {
             messages::info_msg("开始检查更新……");
             messages::info_msg2("通过GitHub API获取最新版本……");
-            let latest_release = updater::fetch_latest_release("AngryMouse7891", "NBGet").await.unwrap();
+            let latest_release = updater::fetch_latest_release("AngryMouse7891", "NBGet")
+                .await
+                .unwrap();
             let latest = latest_release.tag_name.as_str();
             messages::info_msg2("与当前版本比较……");
-            let islatest:bool=updater::is_latest(latest).await.unwrap();
+            let islatest: bool = updater::is_latest(latest).await.unwrap();
             if islatest {
-                messages::info_msg(format!("已是最新版本（{}）！",env!("CARGO_PKG_VERSION").green()).as_str());
+                messages::info_msg(
+                    format!("已是最新版本（{}）！", env!("CARGO_PKG_VERSION").green()).as_str(),
+                );
             } else {
-                messages::info_msg(format!("发现新版本！（{} -> {}）",env!("CARGO_PKG_VERSION").red(),latest.green()).as_str());
-                let openweb=messages::ask_yes_no("打开最新版下载页面吗？");
+                messages::info_msg(
+                    format!(
+                        "发现新版本！（{} -> {}）",
+                        env!("CARGO_PKG_VERSION").red(),
+                        latest.green()
+                    )
+                    .as_str(),
+                );
+                let openweb = messages::ask_yes_no("打开最新版下载页面吗？");
                 if openweb {
                     messages::info_msg2("打开最新版下载页面……");
-                    if webbrowser::open(format!("https://github.com/AngryMouse7891/NBGet/releases/tag/{}",latest).as_str()).is_ok() {
+                    if webbrowser::open(
+                        format!(
+                            "https://github.com/AngryMouse7891/NBGet/releases/tag/{}",
+                            latest
+                        )
+                        .as_str(),
+                    )
+                    .is_ok()
+                    {
                         messages::info_msg("已打开最新版下载页面");
                     } else {
                         messages::err_msg("打开最新版下载页面失败！");
@@ -177,8 +196,7 @@ License    {}\n",
 
     // 判断 out_path 是否为目录，若是则拼接文件名
     let out_path = if out_path.is_dir() {
-        let filename =
-            get_filename_from_url(url_str).unwrap_or_else(|| "download".to_string());
+        let filename = get_filename_from_url(url_str).unwrap_or_else(|| "download".to_string());
         out_path.join(filename)
     } else {
         out_path.clone()

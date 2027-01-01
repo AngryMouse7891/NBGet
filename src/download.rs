@@ -175,7 +175,7 @@ mod tests {
     fn test_progress_bar_style_compiles() {
         // 验证进度条模板可以编译
         let style = ProgressStyle::with_template(
-            "{spinner:.green} [{elapsed_precise}] {percent:.magenta}% |{bar:40.cyan/blue}| {bytes}/{total_bytes} (ETA {eta:.yellow}, {decimal_bytes_per_sec:.green}) 📂 {msg}"
+            "{spinner:.green} [{elapsed_precise}] {percent:.magenta}% |{bar:40.cyan/blue}| {bytes}/{total_bytes} (ETA {eta:.yellow}, {decimal_bytes_per_sec:.green}) 📂 {msg}",
         );
         assert!(style.is_ok(), "进度条模板应该编译成功");
 
