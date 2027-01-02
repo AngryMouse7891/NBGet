@@ -45,4 +45,6 @@ assets = [
     ["target/release/nbget", "usr/bin/", "755"],
     # both array and object syntaxes are equivalent:
     { source = "README.md", dest = "usr/share/doc/nbget/README.md", mode = "644"},
+    # 安装开源许可证
+    { source = "LICENSE", dest = "usr/share/licenses/nbget/LICENSE", mode = "644" }
 ]
