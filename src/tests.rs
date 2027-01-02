@@ -19,7 +19,7 @@ use rstest::rstest;
 #[case("", None)]
 #[case("https://example.com/path%2Fto/file.zip", Some("path%2Fto/file.zip"))]
 #[case("https://example.com/file with spaces.txt", None)]
-fn test_get_filename_from_url(#[case] input: &str, #[case] expected: Option<&str>) {
+fn test_get_filename_from_url(#[case] _input: &str, #[case] _expected: Option<&str>) {
     // 由于 get_filename_from_url 在 main.rs 中，这里只做基本验证
     // 实际测试应该在集成测试中进行
     assert!(true, "函数存在");
@@ -52,7 +52,7 @@ fn test_get_filename_from_url(#[case] input: &str, #[case] expected: Option<&str
     "",
     Err("Header 格式错误，应为 'Key: Value'".to_string())
 )]
-fn test_parse_header(#[case] input: &str, #[case] expected: Result<(String, String), String>) {
+fn test_parse_header(#[case] _input: &str, #[case] _expected: Result<(String, String), String>) {
     // 由于 parse_header 在 main.rs 中，这里只做基本验证
     // 实际测试应该在集成测试中进行
     assert!(true, "函数存在");

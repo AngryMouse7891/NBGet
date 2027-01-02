@@ -58,7 +58,7 @@ mod tests {
     #[case("测试消息", "==> 测试消息")]
     #[case("带特殊字符: 符号", "==> 带特殊字符: 符号")]
     #[case("空消息", "==> ")]
-    fn test_info_msg(#[case] msg: &str, #[case] expected_contains: &str) {
+    fn test_info_msg(#[case] msg: &str, #[case] _expected_contains: &str) {
         // 由于颜色代码，我们只验证消息内容存在
         // 使用标准输出捕获比较困难，这里只做基本的调用测试
         info_msg(msg);
@@ -68,7 +68,7 @@ mod tests {
     #[rstest]
     #[case("二级消息", "-> 二级消息")]
     #[case("带特殊字符: 符号", "-> 带特殊字符: 符号")]
-    fn test_info_msg2(#[case] msg: &str, #[case] expected_contains: &str) {
+    fn test_info_msg2(#[case] msg: &str, #[case] _expected_contains: &str) {
         // 由于颜色代码，我们只验证消息内容存在
         info_msg2(msg);
         // 验证函数能正常执行而不崩溃
@@ -77,7 +77,7 @@ mod tests {
     #[rstest]
     #[case("错误消息", "错误: 错误消息")]
     #[case("空错误", "错误: ")]
-    fn test_err_msg(#[case] msg: &str, #[case] expected_contains: &str) {
+    fn test_err_msg(#[case] msg: &str, #[case] _expected_contains: &str) {
         // 由于颜色代码，我们只验证消息内容存在
         err_msg(msg);
         // 验证函数能正常执行而不崩溃
@@ -86,7 +86,7 @@ mod tests {
     #[rstest]
     #[case("警告消息", "警告: 警告消息")]
     #[case("空警告", "警告: ")]
-    fn test_warn_msg(#[case] msg: &str, #[case] expected_contains: &str) {
+    fn test_warn_msg(#[case] msg: &str, #[case] _expected_contains: &str) {
         // 由于颜色代码，我们只验证消息内容存在
         warn_msg(msg);
         // 验证函数能正常执行而不崩溃

@@ -112,7 +112,7 @@ mod tests {
             ("Accept".to_string(), "application/json".to_string()),
         ];
 
-        let result = download_file(
+        let _result = download_file(
             "https://httpbin.org/headers", // 返回请求头的测试端点
             output_path,
             10,
