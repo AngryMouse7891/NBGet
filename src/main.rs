@@ -40,10 +40,10 @@ fn get_filename_from_url(url_str: &str) -> Option<String> {
 }
 
 #[derive(Parser, Debug)]
-#[command(name="nbget", author, version, about, long_about = None)]
+#[command(name="nbget", author, version, about, long_about = None, subcommand_required(false), allow_external_subcommands(true))]
 struct Args {
     #[command(subcommand)]
-    command: Commands,
+    command: Option<Commands>,
     /// 指定要下载的URL
     url: Option<String>,
     /// 输出文件名，如果目标是一个目录则保存到目录中
@@ -129,7 +129,7 @@ License    {}\n",
         );
     }
     match args.command {
-        Commands::Update => {
+        Some(Commands::Update) => {
             messages::info_msg("开始检查更新……");
             messages::info_msg2("通过GitHub API获取最新版本……");
             let latest_release = updater::fetch_latest_release("AngryMouse7891", "NBGet")
@@ -173,7 +173,8 @@ License    {}\n",
         }
         // 未来扩展其他子命令时在此添加分支
         #[allow(unreachable_patterns)]
-        _ => {}
+        Some(_) => {}
+        None => {}
     }
     let url_str = args.url.as_ref().unwrap().as_str();
     let now = Local::now();
